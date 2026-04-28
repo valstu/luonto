@@ -18,41 +18,30 @@ That's it. You don't need a fal.ai account beyond the key, and you don't need an
 
 ## 1. Install Node.js
 
-Node.js is the runtime that powers this app. The recommended way to install it is **[fnm](https://github.com/Schniz/fnm)** (Fast Node Manager) or **[nvm](https://github.com/nvm-sh/nvm)** — they let you install and switch Node versions easily.
+Node.js is the runtime that powers this app. Use the official installer from **<https://nodejs.org>** — that's the canonical source maintained by the Node.js project itself.
 
-### macOS / Linux
+1. Open <https://nodejs.org>
+2. Download the **LTS** build (it's the green/recommended button) for your OS
+3. Run the installer and accept the defaults
+4. Open a **new** terminal window so it picks up the updated `PATH`
 
-Open a terminal and run:
-
-```bash
-# install fnm
-curl -fsSL https://fnm.vercel.app/install | bash
-
-# reload your shell so fnm is on PATH
-exec $SHELL
-
-# install and use the latest LTS Node
-fnm install --lts
-fnm use lts-latest
-```
-
-Verify:
+Verify in the terminal:
 
 ```bash
 node -v   # should print v20.x.x or newer
 npm -v    # should print 10.x or newer
 ```
 
-### Windows
+### Alternative: OS package managers
 
-Download the installer from <https://nodejs.org> (the LTS version), run it, then open a fresh PowerShell or Command Prompt and verify:
+If you'd rather install via your OS's package manager — also fine and well-supported:
 
-```powershell
-node -v
-npm -v
-```
+- **macOS** with [Homebrew](https://brew.sh): `brew install node`
+- **Windows** with [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/): `winget install OpenJS.NodeJS.LTS`
+- **Ubuntu / Debian**: follow [NodeSource's official instructions](https://github.com/nodesource/distributions#debian-and-ubuntu-based-distributions)
+- **Fedora / RHEL**: follow [NodeSource's official instructions](https://github.com/nodesource/distributions#rpm-based-distributions)
 
-Or use [fnm for Windows](https://github.com/Schniz/fnm#installation) if you'd rather manage versions.
+If you need to manage multiple Node versions on one machine, [nvm](https://github.com/nvm-sh/nvm) (macOS/Linux) and [nvm-windows](https://github.com/coreybutler/nvm-windows) are the standard tools for that.
 
 ---
 
@@ -187,4 +176,4 @@ You can hit **Tweak position** to go back and reshuffle without paying for anoth
 - **Background removal failed** → the source image may be too large. Try resizing it under ~10 MB and re-uploading.
 - **The product looks slightly different in the result** → switch the model dropdown to **GPT Image 2** for pixel-exact preservation via the mask.
 - **`pnpm: command not found`** → run `npm install -g pnpm` again, or just substitute `npm` for `pnpm` in every command above.
-- **`node: command not found`** → your shell didn't pick up Node from fnm/nvm. Open a new terminal window or run `exec $SHELL`.
+- **`node: command not found`** → close and reopen your terminal so it picks up the updated `PATH` from the Node.js installer.
